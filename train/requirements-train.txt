@@ -1,0 +1,7 @@
+torch
+transformers>=4.57
+peft>=0.14
+accelerate
+safetensors
+huggingface_hub
+sentencepiece

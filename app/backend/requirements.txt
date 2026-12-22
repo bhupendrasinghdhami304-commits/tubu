@@ -1,0 +1,6 @@
+aiohttp
+sounddevice
+soundfile
+psutil
+piper-tts
+faster-whisper

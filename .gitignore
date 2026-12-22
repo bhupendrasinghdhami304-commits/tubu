@@ -1,0 +1,26 @@
+# dependencies / builds
+node_modules/
+__pycache__/
+*.pyc
+dist/
+
+# models & weights (too big for git)
+models/
+tools/llama_cpp/
+work/
+*.gguf
+*.safetensors
+
+# downloaded offline voice assets
+app/assets/voices/
+app/assets/whisper/
+
+# private / generated runtime state
+data/history.json
+data/state.json
+data/settings.json
+data/memory.json
+data/train.jsonl
+data/val.jsonl
+app/test/tmp_data/
+app/test/shots/

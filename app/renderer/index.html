@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b0d25">
+<title>TuBu</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='%23ff8fc0'%3E%3Cellipse cx='32' cy='15' rx='9' ry='13'/%3E%3Cellipse cx='32' cy='15' rx='9' ry='13' transform='rotate(60 32 32)'/%3E%3Cellipse cx='32' cy='15' rx='9' ry='13' transform='rotate(120 32 32)'/%3E%3Cellipse cx='32' cy='15' rx='9' ry='13' transform='rotate(180 32 32)'/%3E%3Cellipse cx='32' cy='15' rx='9' ry='13' transform='rotate(240 32 32)'/%3E%3Cellipse cx='32' cy='15' rx='9' ry='13' transform='rotate(300 32 32)'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='11' fill='%23ffe27a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="fl" viewBox="0 0 64 64">
+      <g fill="#ff8fc0">
+        <ellipse cx="32" cy="14.5" rx="8.8" ry="13" transform="rotate(0 32 32)"/>
+        <ellipse cx="32" cy="14.5" rx="8.8" ry="13" transform="rotate(120 32 32)"/>
+        <ellipse cx="32" cy="14.5" rx="8.8" ry="13" transform="rotate(240 32 32)"/>
+      </g>
+      <g fill="#ffa8d0">
+        <ellipse cx="32" cy="14.5" rx="8.8" ry="13" transform="rotate(60 32 32)"/>
+        <ellipse cx="32" cy="14.5" rx="8.8" ry="13" transform="rotate(180 32 32)"/>
+        <ellipse cx="32" cy="14.5" rx="8.8" ry="13" transform="rotate(300 32 32)"/>
+      </g>
+      <circle cx="32" cy="32" r="10.5" fill="#ffe27a"/>
+      <circle cx="28.4" cy="31" r="1.7" fill="#5a2b4a"/>
+      <circle cx="35.6" cy="31" r="1.7" fill="#5a2b4a"/>
+      <ellipse cx="25.1" cy="34.8" rx="2.2" ry="1.3" fill="#ff9ecb" opacity=".7"/>
+      <ellipse cx="38.9" cy="34.8" rx="2.2" ry="1.3" fill="#ff9ecb" opacity=".7"/>
+      <path d="M28.6 35.2 Q32 38.4 35.4 35.2" stroke="#5a2b4a" stroke-width="1.7" fill="none" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div id="petals" aria-hidden="true">
+  <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span>
+  <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span>
+  <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span>
+</div>
+
+<div id="app">
+  <header id="topbar">
+    <div class="who">
+      <div class="avatar"><svg><use href="#fl"/></svg></div>
+      <div class="who-text">
+        <div class="name">TuBu <span class="name-flower">✿</span></div>
+        <div class="sub" id="statusText">online</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="callBtn" class="icon-btn call-btn" title="Call TuBu" aria-label="Call TuBu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z"/></svg>
+      </button>
+      <button id="newChatBtn" class="icon-btn" title="New chat" aria-label="New chat">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button id="menuBtn" class="icon-btn" title="Menu" aria-label="Menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div id="banner" class="banner hidden"></div>
+
+  <div id="menu" class="menu hidden">
+    <label class="menu-row">
+      <span>Her own messages</span>
+      <input type="checkbox" id="proactiveToggle" checked>
+      <span class="switch"></span>
+    </label>
+    <button class="menu-item" id="clearBtn">Clear chat</button>
+    <button class="menu-item danger" id="quitBtn">Quit TuBu</button>
+  </div>
+
+  <main id="messages" aria-live="polite"></main>
+
+  <footer id="composer">
+    <div class="input-wrap">
+      <textarea id="input" rows="1" placeholder="Message TuBu…" autocomplete="off" spellcheck="true"></textarea>
+      <button id="send" class="send" aria-label="Send" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+      </button>
+    </div>
+  </footer>
+</div>
+
+<!-- ==================== CALL OVERLAY ==================== -->
+<div id="callOverlay" class="call hidden">
+  <div class="call-top">
+    <div class="call-name">TuBu <span>✿</span></div>
+    <div class="call-state" id="callState">dialing…</div>
+  </div>
+  <div class="call-center">
+    <div class="bloom dialing" id="bloom">
+      <svg class="flower-big"><use href="#fl"/></svg>
+    </div>
+    <div class="call-caption" id="callCaption"></div>
+  </div>
+  <div class="call-bottom">
+    <form class="call-typed" id="callTypedForm" autocomplete="off">
+      <input id="callTypedInput" type="text" placeholder="or type what u wanna say…" maxlength="300">
+      <button type="submit">say it</button>
+    </form>
+    <button id="endCallBtn" class="end-call" title="End call" aria-label="End call">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z" transform="rotate(135 12 12)"/></svg>
+    </button>
+    <div class="call-hint" id="callHint">just talk — she's listening</div>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
